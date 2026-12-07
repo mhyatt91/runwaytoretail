@@ -45,16 +45,6 @@ function LoginPage({ onLogin }) {
         <button type="submit" className="login__submit-btn">
           Log in
         </button>
-
-        <div className="login__links">
-          <button type="button" className="login__link">
-            Forgot username?
-          </button>
-          <span className="login__divider">|</span>
-          <button type="button" className="login__link">
-            Forgot password?
-          </button>
-        </div>
       </form>
     </section>
   );

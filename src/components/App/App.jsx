@@ -10,6 +10,7 @@ import ProtectedRoute from "./ProtectedRoute/ProtectedRoute";
 import Profile from "./Profile/Profile";
 import UploadItem from "./UploadItem/UploadItem";
 import LoginPage from "./LoginPage/LoginPage";
+import CurrentUserContext from "./contexts/CurrentUserContext";
 
 function App() {
   const navigate = useNavigate();
@@ -22,7 +23,6 @@ function App() {
   const [selectedCard, setSelectedCard] = useState({});
   const [uploadedImages, setUploadedImages] = useState([]);
 
-  // load saved images once the user is logged in
   useEffect(() => {
     if (!isLoggedIn) return;
     getImages().then(setUploadedImages).catch(console.error);
@@ -36,7 +36,6 @@ function App() {
     navigate("/signin");
   };
 
-  // TEMPORARY login until Supabase Auth is added
   const handleLogin = ({ username, password }) => {
     if (!username || !password) return;
     localStorage.setItem("jwt", "temp-token");
@@ -71,64 +70,69 @@ function App() {
   };
 
   return (
-    <div className="page">
-      <div className="page__content">
-        <Header isLoggedIn={isLoggedIn} />
-        <div className="page__info">
-          <Routes>
-            <Route
-              path="/signin"
-              element={
-                isLoggedIn ? (
-                  <Navigate to="/upload" replace />
-                ) : (
-                  <LoginPage onLogin={handleLogin} />
-                )
-              }
-            />
-            <Route
-              path="/"
-              element={
-                <ProtectedRoute isLoggedIn={isLoggedIn}>
-                  <Main
-                    images={uploadedImages}
-                    onDeleteImage={handleDeleteImage}
-                  />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/upload"
-              element={
-                <ProtectedRoute isLoggedIn={isLoggedIn}>
-                  <UploadItem
-                    onUploadItem={onUploadItem}
-                    onUpdateUser={handleUpdateUser}
-                  />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/profile"
-              element={
-                <ProtectedRoute isLoggedIn={isLoggedIn}>
-                  <Profile
-                    onCardClick={handleCardClick}
-                    defaultPrototypes={defaultPrototypes}
-                    onProfileChange={() => setActiveModal("edit")}
-                    onLogout={handleSignOut}
-                  />
-                </ProtectedRoute>
-              }
-            />
-          </Routes>
+    <CurrentUserContext.Provider value={currentUser}>
+      <div className="page">
+        <div className="page__content">
+          <Header isLoggedIn={isLoggedIn} />
+          <div className="page__info">
+            <Routes>
+              <Route
+                path="/signin"
+                element={
+                  isLoggedIn ? (
+                    <Navigate to="/upload" replace />
+                  ) : (
+                    <LoginPage onLogin={handleLogin} />
+                  )
+                }
+              />
+              <Route
+                path="/"
+                element={
+                  <ProtectedRoute isLoggedIn={isLoggedIn}>
+                    <Main
+                      images={uploadedImages}
+                      onDeleteImage={handleDeleteImage}
+                    />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/upload"
+                element={
+                  <ProtectedRoute isLoggedIn={isLoggedIn}>
+                    <UploadItem
+                      onUploadItem={onUploadItem}
+                      onUpdateUser={handleUpdateUser}
+                    />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/profile"
+                element={
+                  <ProtectedRoute isLoggedIn={isLoggedIn}>
+                    <Profile
+                      onCardClick={handleCardClick}
+                      defaultPrototypes={defaultPrototypes}
+                      onProfileChange={() => setActiveModal("edit")}
+                      onLogout={handleSignOut}
+                    />
+                  </ProtectedRoute>
+                }
+              />
+            </Routes>
 
-          {isLoggedIn && (
-            <SideBar onProfileChange={null} onLogout={handleSignOut} />
-          )}
+            {isLoggedIn && (
+              <SideBar
+                onProfileChange={() => setActiveModal("edit")}
+                onLogout={handleSignOut}
+              />
+            )}
+          </div>
         </div>
       </div>
-    </div>
+    </CurrentUserContext.Provider>
   );
 }
 
