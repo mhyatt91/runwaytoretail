@@ -1,0 +1,30 @@
+.page {
+  background-color: white;
+}
+
+.page__content {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0;
+  margin-left: 38px;
+}
+
+.page__info {
+  display: flex;
+  justify-content: space-between;
+  padding: 0;
+  margin: 0;
+  gap: 24px;
+}
+
+@media (max-width: 768px) {
+  .page__content {
+    margin-left: 0;
+    padding: 0 16px;
+  }
+
+  .page__info {
+    flex-direction: column;
+    gap: 16px;
+  }
+}
