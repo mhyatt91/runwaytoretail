@@ -32,7 +32,7 @@
 
 .login__input {
   height: 30px;
-  margin-bottom: 20px;
+  margin-bottom: 4px; /* CHANGED from 20px */
   padding: 0 8px;
   border: 1px solid #a8a8b3;
   border-radius: 4px;
@@ -79,4 +79,44 @@
 .login__divider {
   color: #333;
   font-size: 13px;
+}
+
+/* ---------- NEW: validation + Sign Up button ---------- */
+
+.login__error {
+  display: block;
+  min-height: 16px; /* reserves space so the form doesn't jump */
+  margin-bottom: 12px; /* takes over the spacing the input used to have */
+  color: #d93025;
+  font-size: 12px;
+}
+
+.login__input_invalid {
+  border-color: #d93025;
+}
+
+.login__input_invalid:focus {
+  outline-color: #f1a9a3;
+  border-color: #d93025;
+}
+
+.login__submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.login__signup-btn {
+  height: 36px;
+  margin-top: 12px;
+  border: 1px solid #8a2be2;
+  border-radius: 6px;
+  background: transparent;
+  color: #8a2be2;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.login__signup-btn:hover {
+  background: #8a2be2;
+  color: #fff;
 }

@@ -1,5 +1,5 @@
 import "./SideBar.css";
-import CurrentUserContext from "../contexts/CurrentUserContext";
+import CurrentUserContext from "../../../contexts/CurrentUserContext";
 import { useContext } from "react";
 
 const SideBar = ({ onProfileChange, onLogout }) => {
@@ -9,17 +9,17 @@ const SideBar = ({ onProfileChange, onLogout }) => {
     <aside className="sidebar">
       <ul className="sidebar__nav">
         <li className="sidebar__nav-item">
-          <span className="sidebar__label">Designer ID #:</span> 19858-85
+          <span className="sidebar__label">Designer ID #:</span>{" "}
+          {currentUser?.designerId}
         </li>
         <li className="sidebar__nav-item">
           <span className="sidebar__label">Name:</span> {currentUser?.name}
         </li>
         <li className="sidebar__nav-item">
-          <span className="sidebar__label">Email:</span>{" "}
-          melissahyatt0924@gmail.com
+          <span className="sidebar__label">Email:</span> {currentUser?.email}
         </li>
         <li className="sidebar__nav-item">
-          <span className="sidebar__label">Phone:</span> (917)-556-6555
+          <span className="sidebar__label">Phone:</span> {currentUser?.phone}
         </li>
 
         <li className="sidebar__nav-item sidebar__logout">

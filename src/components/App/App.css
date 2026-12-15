@@ -21,6 +21,7 @@
   .page__content {
     margin-left: 0;
     padding: 0 16px;
+    box-sizing: border-box;
   }
 
   .page__info {
