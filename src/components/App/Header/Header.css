@@ -1,0 +1,87 @@
+.header {
+  display: flex;
+  align-items: center;
+  padding: 26px 0 38px;
+}
+
+.header__home-btn {
+  margin-left: auto;
+  margin: 0 20px 0 auto;
+  border: none;
+  background-color: white;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  cursor: pointer;
+}
+
+.header__images-btn {
+  margin-left: 56px;
+  margin-right: 56px;
+  border: none;
+  background-color: white;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  cursor: pointer;
+}
+
+.header__home-btn:hover {
+  border-bottom: 2px solid #ff4fa3;
+  border-bottom-color: #ff4fa3;
+}
+
+.header__images-btn:hover {
+  border-bottom: 2px solid #ff4fa3;
+  border-bottom-color: #ff4fa3;
+}
+.header__user-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header__logo {
+  height: 61;
+  width: 401px;
+  margin-left: 0;
+}
+
+.header__username {
+  margin: 0;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.header__avatar {
+  height: 30px;
+  width: 40px;
+}
+
+@media (max-width: 768px) {
+  .header {
+    /* your header's class */
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+  }
+
+  .header__logo {
+    /* your logo's class */
+    height: 32px;
+    width: auto;
+  }
+
+  .header__nav {
+    /* the wrapper around Home / Images / name / avatar */
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    margin: 0;
+  }
+
+  .header__nav a,
+  .header__username {
+    /* your name's class */
+    white-space: nowrap; /* stops "Missy Hyatt" splitting onto two lines */
+    font-size: 14px;
+  }
+}

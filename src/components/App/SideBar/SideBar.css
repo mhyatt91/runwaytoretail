@@ -1,0 +1,70 @@
+.sidebar__profile {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 16px;
+  justify-content: flex-end;
+}
+
+.sidebar__username {
+  margin: 0;
+  font-size: 20px;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-weight: 700;
+}
+
+.sidebar__nav {
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar__nav-item {
+  border: none;
+  background: transparent;
+  outline: none;
+  list-style: none;
+  opacity: 1;
+  font-size: 14px;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+  margin-bottom: 6px;
+}
+
+.sidebar__label {
+  font-weight: 700;
+}
+
+.sidebar__logout {
+  margin-top: 24px;
+}
+
+.sidebar__logout-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: left;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    padding-bottom: 24px;
+  }
+
+  .sidebar__nav-item {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+  }
+
+  .sidebar__logout-btn {
+    padding: 8px 0;
+  }
+}

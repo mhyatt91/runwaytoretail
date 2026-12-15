@@ -1,0 +1,35 @@
+.prototype__text {
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-size: x-large;
+}
+
+.cards__list {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+  gap: 21px;
+}
+
+@media (max-width: 768px) {
+  .cards__list {
+    /* your grid's class */
+    display: grid;
+    grid-template-columns: 1fr; /* one full-width column on phones */
+    gap: 16px;
+    padding: 0;
+  }
+
+  .card {
+    /* each image card's class */
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .card img {
+    width: 100%;
+    height: auto;
+  }
+}
